@@ -1826,8 +1826,11 @@ body.ficha-lock{overflow:hidden;}
 }
 .ficha-lightbox.is-open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease, visibility 0s;}
 .ficha-lightbox-content{position:relative;width:90vw;height:85vh;display:flex;align-items:center;justify-content:center;}
+/* Tamaños en vw/vh y no en %: Safari (iPhone) resolvía los % del img dentro del
+   contenedor flex de forma distinta y mostraba la imagen muy pequeña. */
 .ficha-lightbox-content img{
-  max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;
+  display:block;flex:none;width:auto;height:auto;
+  max-width:90vw;max-height:85vh;object-fit:contain;border-radius:6px;
   user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
   touch-action:none;transform-origin:center center;will-change:transform;
 }
@@ -1851,6 +1854,13 @@ body.ficha-lock{overflow:hidden;}
 .ficha-lightbox-prev{left:24px;}
 .ficha-lightbox-next{right:24px;}
 .ficha-lightbox-counter{position:absolute;bottom:24px;color:var(--ficha-text-dim);font-size:.85rem;letter-spacing:.05em;}
+/* Móvil / táctil: imagen a todo el ancho y sin flechas (se cambia deslizando el dedo) */
+@media (max-width:900px), (pointer:coarse){
+  .ficha-lightbox-nav{display:none;}
+  .ficha-lightbox-content{width:100vw;height:80vh;}
+  .ficha-lightbox-content img{max-width:100vw;max-height:80vh;border-radius:0;}
+  .ficha-lightbox-close{top:16px;right:16px;}
+}
 
 @media (max-width:900px){
   .ficha-window{max-height:96vh;}

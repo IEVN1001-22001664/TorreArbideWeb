@@ -615,6 +615,10 @@
         zoom.y += pt.y - gesture.py;
         clampZoom();
         applyZoom(false);
+      } else if (!gesture.multi && lightboxItems.length > 1) {
+        // sin zoom: la imagen sigue al dedo de lado
+        var ddx = pt.x - gesture.sx;
+        lightboxImg.style.transform = Math.abs(ddx) > Math.abs(pt.y - gesture.sy) ? "translateX(" + ddx + "px)" : "";
       }
       gesture.px = pt.x; gesture.py = pt.y;
     }
@@ -631,7 +635,11 @@
     }
     var g = gesture;
     gesture = null;
-    if (zoom.s < 1.05) resetZoom();
+    if (zoom.s < 1.05) {
+      // regresa a su lugar con animación (también tras arrastrar sin cambiar de imagen)
+      zoom.s = 1; zoom.x = 0; zoom.y = 0;
+      applyZoom(true);
+    }
     if (g.type !== "one" || g.multi) return;
 
     var t = e.changedTouches[0];
@@ -662,8 +670,19 @@
     }
 
     // deslizar de lado con la imagen sin zoom: anterior / siguiente
-    if (zoom.s === 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLightbox(dx < 0 ? 1 : -1);
+    if (zoom.s === 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      stepLightbox(dx < 0 ? 1 : -1);
+      slideIn(dx < 0 ? 1 : -1);
+    }
   }, { passive: false });
+
+  // la imagen nueva entra desde el lado hacia el que se deslizó
+  function slideIn(dir) {
+    lightboxImg.classList.remove("is-animating");
+    lightboxImg.style.transform = "translateX(" + dir * window.innerWidth * 0.35 + "px)";
+    void lightboxImg.offsetWidth;
+    applyZoom(true);
+  }
 
   lightbox.addEventListener("touchcancel", function () { gesture = null; }, { passive: true });
   // Safari: evita que el pellizco haga zoom a toda la página.
