@@ -93,6 +93,10 @@
           price: "$2,320,000.-",
           m2: "70.12 m²",
           nivel: "1er Piso",
+          // Fotografías propias de cada departamento: al seleccionarlo, la galería cambia a
+          // estas fotos. Una unidad sin photos/photosBase usa las del modelo (Loft 201).
+          photosBase: "assets/fichas/mods/studio103/",
+          photos: photoSet("ficha_studio_103", 27),
           renders: [renderDe("Studio_103", "1er Piso")],
           waText: "Hola, me interesa información y agendar cita para el Modelo Studio - 103 en Torre Arbide"
         },
@@ -103,6 +107,8 @@
           price: "$2,375,000.-",
           m2: "70.90 m²",
           nivel: "3er Piso",
+          photosBase: "assets/fichas/mods/studio301/",
+          photos: photoSet("ficha_studio_301", 19),
           renders: [renderDe("Studio_301", "3er Piso")],
           waText: "Hola, me interesa información y agendar cita para el Modelo Studio - 301 en Torre Arbide"
         }
@@ -131,6 +137,8 @@
           price: "$2,820,000.-",
           m2: "88.80 m²",
           nivel: "2do Piso",
+          photosBase: "assets/fichas/mods/studiomax204/",
+          photos: photoSet("ficha_studiomax_204", 39),
           renders: [renderDe("StudioMax_204", "2do Piso")],
           waText: "Hola, me interesa información y agendar cita para el Modelo Studio Max - 204 en Torre Arbide"
         },
@@ -141,6 +149,8 @@
           price: "$2,840,000.-",
           m2: "88.80 m²",
           nivel: "3er Piso",
+          photosBase: "assets/fichas/mods/studiomax303/",
+          photos: photoSet("ficha_studiomax_303", 25),
           renders: [renderDe("StudioMax_303", "3er Piso")],
           waText: "Hola, me interesa información y agendar cita para el Modelo Studio Max - 303 en Torre Arbide"
         }
@@ -179,6 +189,8 @@
           price: "$3,260,000.-",
           m2: "100.80 m²",
           nivel: "4to y 5to Piso",
+          photosBase: "assets/fichas/mods/loft401/",
+          photos: photoSet("ficha_loft_401", 27),
           renders: [renderDe("Loft401_down", "4to Piso"), renderDe("Loft401_up", "5to Piso")],
           waText: "Hola, me interesa información y agendar cita para el Modelo Loft - 401 en Torre Arbide"
         },
@@ -189,8 +201,6 @@
           price: "$3,330,000.-",
           m2: "103.11 m²",
           nivel: "4to y 5to Piso",
-          // Fotografías exclusivas de este departamento (solo el Loft 403): al seleccionarlo,
-          // la galería cambia a estas fotos; los demás Loft siguen usando las del modelo.
           photosBase: "assets/fichas/mods/loft403/",
           photos: photoSet("ficha_loft_403", 35),
           renders: [renderDe("Loft403_down", "4to Piso"), renderDe("Loft403_up", "5to Piso")],
