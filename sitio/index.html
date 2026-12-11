@@ -91,7 +91,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
-<link rel="stylesheet" href="css/style.css?v=20261110">
+<link rel="stylesheet" href="css/style.css?v=20261111">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -320,7 +320,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3>Explora el Edificio en 3D</h3>
   </div>
   <div class="departamentos-3d-frame" id="visor-3d-frame">
-    <iframe data-src="assets/modelos3d/visor-3d.html?v=20261110" title="Visor 3D interactivo de Torre Arbide"></iframe>
+    <iframe data-src="assets/modelos3d/visor-3d.html?v=20261111" title="Visor 3D interactivo de Torre Arbide"></iframe>
 
     <div class="visor-3d-gate" id="visor-3d-gate">
       <button type="button" class="visor-3d-activate" id="visor-3d-activate">
@@ -360,6 +360,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="ficha-grid">
 
         <div class="ficha-col-left">
+          <div class="ficha-gallery">
+            <button type="button" class="ficha-gallery-stage" id="ficha-gallery-stage" aria-label="Ver imagen en pantalla completa">
+              <img id="ficha-gallery-img" src="" alt="">
+              <span class="ficha-zoom-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                Pantalla Completa
+              </span>
+            </button>
+            <div class="ficha-thumbs" id="ficha-thumbs"></div>
+          </div>
+
           <div class="ficha-levels" id="ficha-levels-section" hidden>
             <div class="ficha-level-wrapper" id="ficha-level-wrapper">
               <button type="button" class="ficha-level-nav ficha-level-prev" id="ficha-level-prev" aria-label="Planta anterior">
@@ -371,17 +382,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="ficha-level-slides" id="ficha-level-slides"></div>
               <div class="ficha-level-dots" id="ficha-level-dots"></div>
             </div>
-          </div>
-
-          <div class="ficha-gallery">
-            <button type="button" class="ficha-gallery-stage" id="ficha-gallery-stage" aria-label="Ver imagen en pantalla completa">
-              <img id="ficha-gallery-img" src="" alt="">
-              <span class="ficha-zoom-badge">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                Pantalla Completa
-              </span>
-            </button>
-            <div class="ficha-thumbs" id="ficha-thumbs"></div>
           </div>
         </div>
 
@@ -751,8 +751,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
-<script src="js/script.js?v=20261110"></script>
-<script src="js/agenda.js?v=20261110"></script>
-<script src="js/ficha-modelo.js?v=20261110"></script>
+<script src="js/script.js?v=20261111"></script>
+<script src="js/agenda.js?v=20261111"></script>
+<script src="js/ficha-modelo.js?v=20261111"></script>
 </body>
 </html>

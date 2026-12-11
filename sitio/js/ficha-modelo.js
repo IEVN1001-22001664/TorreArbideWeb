@@ -183,7 +183,8 @@
         {
           id: "201",
           name: "Loft - 201",
-          sub: "100.80 m² • Unidad Muestra",
+          sub: "100.80 m² •",
+          tag: "Muestra",
           price: "$3,060,000.-",
           m2: "100.80 m²",
           nivel: "2do y 3er Piso",
@@ -335,6 +336,7 @@
         unit.name +
         '</div><div class="ficha-unit-sub">' +
         unit.sub +
+        (unit.tag ? ' <span class="ficha-muestra-tag">' + unit.tag + "</span>" : "") +
         '</div></div><div class="ficha-unit-cost">' +
         unit.price +
         ' <span>MXN</span></div>';
