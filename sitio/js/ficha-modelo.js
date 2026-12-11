@@ -85,7 +85,14 @@
       location: "Un espacio único para tí.",
       photosBase: "assets/fichas/mods/studio/",
       photos: STUDIO_PHOTOS,
-      fotosModeloAlAbrir: true, // fotos del depto muestra 101 hasta elegir 103 o 301
+      // Fila "Muestra" seleccionada al abrir la ficha: fotos del modelo (depto muestra 101)
+      // con los datos del 103 para no dejar campos vacíos; al tocar 103 o 301 cambian a los suyos.
+      muestra: {
+        name: "Departamento Muestra",
+        sub: "Fotografías de referencia del modelo",
+        datosDe: "103",
+        waText: "Hola, me interesa información y agendar cita para el Modelo Studio en Torre Arbide"
+      },
       units: [
         {
           id: "103",
@@ -310,6 +317,16 @@
 
   function renderPricing(data) {
     pricingListEl.innerHTML = "";
+    if (data.muestra) {
+      var m = document.createElement("div");
+      m.className = "ficha-price-row is-clickable is-muestra";
+      m.innerHTML =
+        '<div><div class="ficha-unit-name">' + data.muestra.name +
+        '</div><div class="ficha-unit-sub">' + data.muestra.sub +
+        '</div></div><span class="ficha-muestra-tag">Muestra</span>';
+      m.addEventListener("click", selectMuestra);
+      pricingListEl.appendChild(m);
+    }
     data.units.forEach(function (unit, i) {
       var row = document.createElement("div");
       row.className = "ficha-price-row is-clickable";
@@ -321,6 +338,7 @@
         '</div></div><div class="ficha-unit-cost">' +
         unit.price +
         ' <span>MXN</span></div>';
+      row.dataset.unit = i;
       row.addEventListener("click", function () {
         selectUnit(i);
       });
@@ -328,18 +346,26 @@
     });
   }
 
-  function selectUnit(index, fotosDelModelo) {
+  function selectUnit(index, esMuestra) {
     var unit = currentData.units[index];
     currentUnit = unit;
 
-    pricingListEl.querySelectorAll(".ficha-price-row").forEach(function (r, i) {
-      r.classList.toggle("is-selected", i === index);
+    pricingListEl.querySelectorAll(".ficha-price-row").forEach(function (r) {
+      var marcada = esMuestra ? r.classList.contains("is-muestra") : r.dataset.unit === String(index);
+      r.classList.toggle("is-selected", marcada);
     });
 
-    applyGallery(currentData, fotosDelModelo ? {} : unit);
+    applyGallery(currentData, esMuestra ? {} : unit);
     renderSpecs(currentData, unit);
     renderUnitRenders(unit);
-    whatsappBtn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(unit.waText);
+    var waText = esMuestra ? currentData.muestra.waText : unit.waText;
+    whatsappBtn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(waText);
+  }
+
+  // Departamento muestra: fotos del modelo con los datos de la unidad indicada en muestra.datosDe
+  function selectMuestra() {
+    var idx = currentData.units.findIndex(function (u) { return u.id === currentData.muestra.datosDe; });
+    selectUnit(Math.max(0, idx), true);
   }
 
   /* ---------- descripción / equipamiento ---------- */
@@ -447,9 +473,9 @@
       var found = currentData.units.findIndex(function (u) { return u.id === unitId; });
       if (found !== -1) idx = found;
     }
-    // Studio: al abrir la ficha sin elegir departamento se ven las fotos del modelo
-    // (depto muestra 101); al tocar el 103 o el 301 cambian a las de ese departamento.
-    selectUnit(idx, !unitId && currentData.fotosModeloAlAbrir);
+    // Studio: al abrir la ficha sin elegir departamento queda marcada la fila "Muestra"
+    if (!unitId && currentData.muestra) selectMuestra();
+    else selectUnit(idx);
     // Si la ficha se abre desde el recorrido 3D, se libera el 3D: al cerrar la
     // ficha la página debe quedar desbloqueada (scroll y botones "Ver Ficha").
     if (typeof window.salirVisor3d === "function") window.salirVisor3d();
