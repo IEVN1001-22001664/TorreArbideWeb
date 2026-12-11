@@ -85,6 +85,7 @@
       location: "Un espacio único para tí.",
       photosBase: "assets/fichas/mods/studio/",
       photos: STUDIO_PHOTOS,
+      fotosModeloAlAbrir: true, // fotos del depto muestra 101 hasta elegir 103 o 301
       units: [
         {
           id: "103",
@@ -327,7 +328,7 @@
     });
   }
 
-  function selectUnit(index) {
+  function selectUnit(index, fotosDelModelo) {
     var unit = currentData.units[index];
     currentUnit = unit;
 
@@ -335,7 +336,7 @@
       r.classList.toggle("is-selected", i === index);
     });
 
-    applyGallery(currentData, unit);
+    applyGallery(currentData, fotosDelModelo ? {} : unit);
     renderSpecs(currentData, unit);
     renderUnitRenders(unit);
     whatsappBtn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(unit.waText);
@@ -446,7 +447,9 @@
       var found = currentData.units.findIndex(function (u) { return u.id === unitId; });
       if (found !== -1) idx = found;
     }
-    selectUnit(idx);
+    // Studio: al abrir la ficha sin elegir departamento se ven las fotos del modelo
+    // (depto muestra 101); al tocar el 103 o el 301 cambian a las de ese departamento.
+    selectUnit(idx, !unitId && currentData.fotosModeloAlAbrir);
     // Si la ficha se abre desde el recorrido 3D, se libera el 3D: al cerrar la
     // ficha la página debe quedar desbloqueada (scroll y botones "Ver Ficha").
     if (typeof window.salirVisor3d === "function") window.salirVisor3d();
